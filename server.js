@@ -17,12 +17,13 @@ app.post('/send-sms', async (req,res)=>{
     form.append('to', to);
     form.append('message', message);
     form.append('from', from);
-    const resp = await fetch('https://api.africastalking.com/version1/messaging', {
-      method:'POST',
+    const AT_URL = (username === 'sandbox') ? 'https://api.sandbox.africastalking.com/version1/messaging' : 'https://api.africastalking.com/version1/messaging';
+const resp = await fetch(AT_URL,
       headers:{ 'apikey': apikey, 'Content-Type':'application/x-www-form-urlencoded', 'Accept':'application/json' },
       body: form
     });
-    const data = await resp.json();
+    const text = await resp.text();
+let data; try{ data = JSON.parse(text); }catch(e){ data = { raw: text }; }
     const rec = data.SMSMessageData?.Recipients?.[0];
     if(rec && rec.status === 'Success') return res.json({success:true, data});
     else return res.json({success:false, error: JSON.stringify(data)});
