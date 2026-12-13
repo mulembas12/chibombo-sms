@@ -18,8 +18,9 @@ app.post('/send-sms', async (req,res)=>{
     form.append('message', message);
     form.append('from', from);
     const AT_URL = (username === 'sandbox') ? 'https://api.sandbox.africastalking.com/version1/messaging' : 'https://api.africastalking.com/version1/messaging';
-const resp = await fetch(AT_URL,
-      headers:{ 'apikey': apikey, 'Content-Type':'application/x-www-form-urlencoded', 'Accept':'application/json' },
+const resp = await fetch(AT_URL, {
+  method: 'POST',
+  headers: { 'apikey': apikey, 'Content-Type':'application/x-www-form-urlencoded', 'Accept':'application/json' },
       body: form
     });
     const text = await resp.text();
